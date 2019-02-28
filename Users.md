@@ -12,9 +12,9 @@ A common case to get and create the current user with `userId` from `Token`:
 ```swift
 Client.shared.getCurrentUser { result in
     if let error = result.error {
-        // Show an error message.
+        // Dispatch the error.
     } else {
-        // Client.shared.currentUser is updated.
+        // Client.shared.currentUser was updated and not `nil` now.
         // Continue with other requests.
     }
 }
