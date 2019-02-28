@@ -1,6 +1,6 @@
 ### Following Feeds
 ```swift
-let timelineFeed1 = client.flatFeed(feedSlug: "timeline", userId: "timeline_feed_1"))
+let timelineFeed1 = Client.shared.flatFeed(feedSlug: "timeline", userId: "timeline_feed_1"))
 
 // `timeline:timeline_feed_1` follows `user:user_42`:
 timelineFeed1.follow(toTarget: FeedId(feedSlug: "user", userId: "user_42")) { result in /* ... */ }
