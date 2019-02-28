@@ -37,25 +37,25 @@ final class Food: CollectionObject {
 ```
 
 ```swift
-client.add(collectionObject: Food(name: "Cheese Burger", rating: 4, id: "cheese-burger")) { result in /* ... */ }
+Client.shared.add(collectionObject: Food(name: "Cheese Burger", rating: 4, id: "cheese-burger")) { result in /* ... */ }
 
 // if you don't have an id on your side, just use nil as the ID and Stream will generate a unique ID
-client.add(collectionObject: Food(name: "Cheese Burger", rating: 4)) { result in /* ... */ }
+Client.shared.add(collectionObject: Food(name: "Cheese Burger", rating: 4)) { result in /* ... */ }
 ```
 
 ### Retrieving collection entries
 ```swift
-client.get(typeOf: Food.self, collectionName: "food", collectionObjectId: "cheese-burger") { result in /* ... */ }
+Client.shared.get(typeOf: Food.self, collectionName: "food", collectionObjectId: "cheese-burger") { result in /* ... */ }
 ```
 
 ### Deleting collection entries
 ```swift
-client.delete(collectionName: "food", collectionObjectId: "cheese-burger") { result in /* ... */ }
+Client.shared.delete(collectionName: "food", collectionObjectId: "cheese-burger") { result in /* ... */ }
 ```
 
 ### Updating collection entries
 ```swift
-client.update(collectionObject: Food(name: "Cheese Burger", rating: 1, id: "cheese-burger")) { result in /* ... */ }
+Client.shared.update(collectionObject: Food(name: "Cheese Burger", rating: 1, id: "cheese-burger")) { result in /* ... */ }
 ```
 
 ### Enrichment of collection entries
@@ -66,16 +66,16 @@ let cheeseBurger = Food(name: "Cheese Burger", rating: 4, id: "cheese-burger")
 // setup an enriched activity type
 typealias UserFoodActivity = EnrichedActivity<User, Food, String>
 
-client.add(collectionObject: cheeseBurger) { _ in
+Client.shared.add(collectionObject: cheeseBurger) { _ in
     // the object returned by .add can be embedded directly inside of an activity
-    userFeed.add(UserFoodActivity(actor: client.currentUser!, verb: "grill", object: cheeseBurger)) { _ in
+    userFeed.add(UserFoodActivity(actor: Client.shared.currentUser!, verb: "grill", object: cheeseBurger)) { _ in
         // if we now read the feed, the activity we just added will include the entire full object
         userFeed.get(typeOf: UserFoodActivity.self) { result in
             let activities = try! result.get().results
             
             // we can then update the object and Stream will propagate the change to all activities
             cheeseBurger.name = "Amazing Cheese Burger"
-            client.update(collectionObject: cheeseBurger) { result in /* ... */ }
+            Client.shared.update(collectionObject: cheeseBurger) { result in /* ... */ }
         }
     }
 }
@@ -86,16 +86,16 @@ client.add(collectionObject: cheeseBurger) { _ in
 // First create a collection entry with upsert api
 let cheeseBurger = Food(name: "Cheese Burger", rating: 4, id: "cheese-burger")
 
-client.add(collectionObject: cheeseBurger) { _ in
+Client.shared.add(collectionObject: cheeseBurger) { _ in
     // Then create a user
     let user = User(id: "john-doe")
-    client.create(user: user) { _ in
+    Client.shared.create(user: user) { _ in
         // Since we know their IDs we can create references to both without reading from APIs
         // The `CollectionObjectProtocol` and `UserProtocol` conformed to the `Enrichable` protocol.
         let cheeseBurgerRef = cheeseBurger.referenceId
         let johnDoeRef = user.referenceId
         
-        client.flatFeed(feedSlug: "user", userId: "john")
+        Client.shared.flatFeed(feedSlug: "user", userId: "john")
               .add(Activity(actor: johnDoeRef, verb: "eat", object: cheeseBurgerRef)) { result in /* ... */ }
     }
 }
