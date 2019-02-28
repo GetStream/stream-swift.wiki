@@ -25,9 +25,10 @@ Client.shared.getCurrentUser { _ in }
 
 ### 4. Setup as a shared Client with keys from the Bundle
 Needs to add the next keys to the `Info.plist` of your project:
-    * Stream API Key
-    * Stream App Id
-    * Stream Token _(optional)_
+
+* Stream API Key
+* Stream App Id
+* Stream Token _(optional)_
 
 ```swift
 Bundle.main.setupStreamClient()
