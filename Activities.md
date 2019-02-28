@@ -1,6 +1,6 @@
 ### Adding Activities
 ```swift
-let user1 = client.flatFeed(feedSlug: "user", userId: "1")
+let user1 = Client.shared.flatFeed(feedSlug: "user", userId: "1")
 let activity = Activity(actor: "User:1", verb: "pin", object: "Place:42")
 
 user1.add(activity) { result in
@@ -110,23 +110,23 @@ let activity = Activity(actor: "1", verb: "like", object: "3", popularity: 100)
 
 user1.add(activity) { _ in
     activity.popularity = 10
-    client.update(activities: [activity]) { result in /* ... */ }
+    Client.shared.update(activities: [activity]) { result in /* ... */ }
 }
 ```
 
 ### Activity partial update
 ```swift
-client.updateActivity(typeOf: ProductActivity.self,
-                      setProperties: ["product.price": 19.99, 
-                                      "shares": ["facebook": "...", "twitter": "..."]],
-                      unsetProperties: ["daily_likes", "popularity"],
-                      activityId: "54a60c1e-4ee3-494b-a1e3-50c06acb5ed4") { result in /* ... */ }
+Client.shared.updateActivity(typeOf: ProductActivity.self,
+                             setProperties: ["product.price": 19.99, 
+                                             "shares": ["facebook": "...", "twitter": "..."]],
+                             unsetProperties: ["daily_likes", "popularity"],
+                             activityId: "54a60c1e-4ee3-494b-a1e3-50c06acb5ed4") { result in /* ... */ }
 
-client.updateActivity(typeOf: ProductActivity.self,
-                      setProperties: [...],
-                      unsetProperties: [...],
-                      foreignId: "product:123",
-                      time: "2016-11-10T13:20:00.000000".streamDate!) { result in /* ... */ }
+Client.shared.updateActivity(typeOf: ProductActivity.self,
+                             setProperties: [...],
+                             unsetProperties: [...],
+                             foreignId: "product:123",
+                             time: "2016-11-10T13:20:00.000000".streamDate!) { result in /* ... */ }
 ```
 
 ### Uniqueness & Foreign ID
@@ -157,15 +157,15 @@ user1.add(secondActivity) { result in
 ### Retrieving activities by ID
 ```swift
 // retrieve two activities by ID:
-client.get(typeOf: Activity.self, activityIds: ["01b3c1dd-e7ab-4649-b5b3-b4371d8f7045",
-                                                "ed2837a6-0a3b-4679-adc1-778a1704852d"]) { result in
+Client.shared.get(typeOf: Activity.self, activityIds: ["01b3c1dd-e7ab-4649-b5b3-b4371d8f7045",
+                                                       "ed2837a6-0a3b-4679-adc1-778a1704852d"]) { result in
     /* ... */ 
 }
 
 // retrieve an activity by foreign ID and time
-client.get(typeOf: Activity.self, 
-           foreignIds: ["like:1", "post:2"],
-           times: ["2018-07-08T14:09:36.000000".streamDate!, "2018-07-09T20:30:40.000000".streamDate!]) { result in
+Client.shared.get(typeOf: Activity.self, 
+                  foreignIds: ["like:1", "post:2"],
+                  times: ["2018-07-08T14:09:36.000000".streamDate!, "2018-07-09T20:30:40.000000".streamDate!]) { result in
     /* ... */ 
 }
 ```
