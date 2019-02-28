@@ -1,5 +1,5 @@
 ```swift
-let notificationFeed = client.flatFeed(feedSlug: "notification", userId: "1")
+let notificationFeed = Client.shared.flatFeed(feedSlug: "notification", userId: "1")
 
 var subscription: Subscription? = notificationFeed.subscribe(typeOf: Activity.self) { result in /* ... */ }
 
