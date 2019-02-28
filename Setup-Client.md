@@ -1,4 +1,4 @@
-### 1. Basic setup.
+### 1. Basic setup
 ```swift
 let client = Client(apiKey: "<#ApiKey#>", appId: "<#AppId#>", token: "<#Token#>")
 ```
@@ -14,7 +14,7 @@ let client = Client(apiKey: "<#ApiKey#>",
                     logsEnabled: true)
 ```
 
-### 3. Setup as a shared Client.
+### 3. Setup as a shared Client
 It's the most common case.
 ```swift
 Client.config = .init(apiKey: "<#ApiKey#>", appId: "<#AppId#>", token: "<#Token#>")
@@ -23,7 +23,7 @@ Client.config = .init(apiKey: "<#ApiKey#>", appId: "<#AppId#>", token: "<#Token#
 Client.shared.getCurrentUser { _ in }
 ```
 
-### 4. Setup as a shared Client with keys from the Bundle.
+### 4. Setup as a shared Client with keys from the Bundle
 Needs to add the next keys to the `Info.plist` of your project:
     * Stream API Key
     * Stream App Id
