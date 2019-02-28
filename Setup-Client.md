@@ -14,7 +14,8 @@ let client = Client(apiKey: "<#ApiKey#>",
                     logsEnabled: true)
 ```
 
-### 3. Setup as a shared Client. It's the most common case.
+### 3. Setup as a shared Client.
+It's the most common case.
 ```swift
 Client.config = .init(apiKey: "<#ApiKey#>", appId: "<#AppId#>", token: "<#Token#>")
 
