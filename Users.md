@@ -8,7 +8,7 @@ Client.shared.create(user: user) { result in
 }
 ```
 
-A common case to get and create a current user with `userId` from `Token`:
+A common case to get and create the current user with `userId` from `Token`:
 ```swift
 Client.shared.getCurrentUser { result in
     if let error = result.error {
