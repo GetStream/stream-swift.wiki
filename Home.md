@@ -1,3 +1,5 @@
+## Swift Stream API
+
 - [Activities](https://github.com/GetStream/stream-swift/wiki/Activities)
 - [Follows](https://github.com/GetStream/stream-swift/wiki/Follows)
 - [Feed Groups](https://github.com/GetStream/stream-swift/wiki/Feed-Groups)
