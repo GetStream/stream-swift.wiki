@@ -1,5 +1,5 @@
 ### Custom Ranking
-<details><summary>Setup a class <code>PopularityActivity</code></summary>
+Setup a class `PopularityActivity`
 
 ```swift
 final class PopularityActivity: Activity {
@@ -28,11 +28,8 @@ final class PopularityActivity: Activity {
 }
 ```
 
-</details>
-
-
+Add Activity.
 ```swift
-// Add Activity.
 let activity = PopularityActivity(actor: "User:2", verb: "pin", object: "Place:42", popularity: 5)
 user1.add(activity) { result in /* ... */ }
 ```
