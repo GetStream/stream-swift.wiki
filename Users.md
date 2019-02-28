@@ -1,12 +1,26 @@
 ```swift
-let client = Client(apiKey: "<#ApiKey#>", appId: "<#AppId#>", token: "<#Token#>")
 let user = User(id: "john-doe")
 
-client.create(user: user) { result in
+Client.shared.create(user: user) { result in
     if let createdUser = try? result.get() {
         client.currentUser = createdUser
     }
 }
+```
+
+A common case to get and create a current user with `userId` from `Token`:
+```
+Client.shared.getCurrentUser { result in
+    if let error = result.error {
+        // Show an error message.
+    } else {
+        // Client.shared.currentUser is updated.
+        // Continue with other requests.
+    }
+}
+
+// With custom `User` type:
+Client.shared.getCurrentUser(typeOf: User.self) { result in /* ... */ }
 ```
 
 ### Adding users
