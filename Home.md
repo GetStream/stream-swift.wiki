@@ -1,5 +1,6 @@
 ### Swift Stream API
 
+- [Quick start](https://github.com/GetStream/stream-swift/wiki/Quick-start)
 - [Users](https://github.com/GetStream/stream-swift/wiki/Users)
 - [Activities](https://github.com/GetStream/stream-swift/wiki/Activities)
 - [Follows](https://github.com/GetStream/stream-swift/wiki/Follows)
