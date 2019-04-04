@@ -64,12 +64,12 @@ let exerciseActivity = ExerciseActivity(verb: "run",
                                         participants: ["Thierry", "Tommaso"])
 
 // Add the exercise activity to the user feed. 
-userFeed.add(exerciseActivity) { result in
+userFeed?.add(exerciseActivity) { result in
     print(result)
 }
 
 // Get a list of exercise activities.
-userFeed.get(typeOf: ExerciseActivity.self) { result in
+userFeed?.get(typeOf: ExerciseActivity.self) { result in
     print(result)
 }
 ```
@@ -77,28 +77,28 @@ userFeed.get(typeOf: ExerciseActivity.self) { result in
 ### Retrieving Activities
 ```swift
 // Get activities from 5 to 10.
-userFeed.get(pagination: .limit(5) + .offset(5)) { result in /* ... */ }
+userFeed?.get(pagination: .limit(5) + .offset(5)) { result in /* ... */ }
 
 // Get the 5 activities added after lastActivity.
-userFeed.get(pagination: .limit(5) + .lessThan(lastActivity.id)) { result in /* ... */ }
+userFeed?.get(pagination: .limit(5) + .lessThan(lastActivity.id)) { result in /* ... */ }
 
 // Get the 5 activities added before lastActivity.
-userFeed.get(pagination: .limit(5) + .greaterThan(lastActivity.id)) { result in /* ... */ }
+userFeed?.get(pagination: .limit(5) + .greaterThan(lastActivity.id)) { result in /* ... */ }
 
 // Get activities sorted by rank (Ranked Feeds Enabled).
-userFeed.get(pagination: .limit(5), ranking: "popularity") { result in /* ... */ }
+userFeed?.get(pagination: .limit(5), ranking: "popularity") { result in /* ... */ }
 
 // Get the 5 activities and enrich them with reactions and collections.
-userFeed.get(enrich: true, pagination: .limit(5), includeReactions: [.own, .latest, .counts]) { result in /* ... */ }
+userFeed?.get(enrich: true, pagination: .limit(5), includeReactions: [.own, .latest, .counts]) { result in /* ... */ }
 ```
 
 ### Removing Activities
 ```swift
 // Remove an activity by its id.
-userFeed.remove(activityId: "50539e71-d6bf-422d-ad21-c8717df0c325")
+userFeed?.remove(activityId: "50539e71-d6bf-422d-ad21-c8717df0c325")
 
 // Remove activities foreign_id "run:1".
-userFeed.remove(foreignId: "run:1")
+userFeed?.remove(foreignId: "run:1")
 ```
 
 ### Updating Activities
@@ -106,7 +106,7 @@ userFeed.remove(foreignId: "run:1")
 // Create a custom activity with a `popularity` property.
 let activity = Activity(actor: Client.shared.currentUser!, verb: "like", object: "3", popularity: 100)
 
-userFeed.add(activity) { _ in
+userFeed?.add(activity) { _ in
     activity.popularity = 10
     Client.shared.update(activities: [activity]) { result in /* ... */ }
 }
@@ -133,7 +133,7 @@ let firstActivity = Activity(actor: Client.shared.currentUser!, verb: "add", obj
 
 // Add activity to activity feed:
 var firstActivityId: String?
-userFeed.add(firstActivity) { result in
+userFeed?.add(firstActivity) { result in
     let addedActivity = try! result.get()
     firstActivityId = addedActivity.id 
 }
@@ -141,7 +141,7 @@ userFeed.add(firstActivity) { result in
 let secondActivity = Activity(actor: Client.shared.currentUser!, verb: "add", object: "1", foreignId: "activity_2", time: Date())
 
 var secondActivityId: String?
-userFeed.add(secondActivity) { result in
+userFeed?.add(secondActivity) { result in
     let addedActivity = try! result.get()
     secondActivityId = addedActivity.id 
 }
