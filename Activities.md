@@ -1,10 +1,10 @@
 ### Adding Activities
 ```swift
 let userFeed = Client.shared.flatFeed(feedSlug: "user")
-let activity = Activity(actor: Client.shared.currentUser!, verb: "pin", object: "Place:42")
+let activity = Activity(actor: User.current!, verb: "pin", object: "Place:42")
 
 userFeed?.add(activity) { result in
-    if case .success(let activity) = result {
+    if let activity = try? result.get() {
         // Added activity
         print(activity.id)
     }
@@ -30,7 +30,7 @@ final class ExerciseActivity: EnrichedActivity<User, String, DefaultReaction> {
          course: Course,
          participants: [String],
          startDate: Date = Date()) {
-        super.init(actor: Client.shared.currentUser!, verb: verb, object: object)
+        super.init(actor: User.current!, verb: verb, object: object)
         self.course = course
         self.participants = participants
         self.startDate = startDate
@@ -104,7 +104,7 @@ userFeed?.remove(foreignId: "run:1")
 ### Updating Activities
 ```swift
 // Create a custom activity with a `popularity` property.
-let activity = Activity(actor: Client.shared.currentUser!, verb: "like", object: "3", popularity: 100)
+let activity = Activity(actor: User.current!, verb: "like", object: "3", popularity: 100)
 
 userFeed?.add(activity) { _ in
     activity.popularity = 10
