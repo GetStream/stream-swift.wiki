@@ -3,8 +3,10 @@ It's the most common case.
 ```swift
 Client.config = .init(apiKey: "<#ApiKey#>", appId: "<#AppId#>", token: "<#Token#>")
 
-// Get the current user with userId from the Token.
-Client.shared.getCurrentUser { _ in }
+// Setup a Stream current user with the userId from the Token.
+Client.shared.createCurrentUser() { _ in 
+    // Do all your requests from here. Reload feeds and etc.
+}
 ```
 
 ### 2. Basic setup
