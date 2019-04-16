@@ -1,38 +1,42 @@
 ### Following Feeds
 ```swift
-let timelineFeed1 = Client.shared.flatFeed(feedSlug: "timeline", userId: "timeline_feed_1"))
+// A timeline feed for the current user.
+let timelineFeed = Client.shared.flatFeed(feedSlug: "timeline")
 
-// `timeline:timeline_feed_1` follows `user:user_42`:
-timelineFeed1.follow(toTarget: FeedId(feedSlug: "user", userId: "user_42")) { result in /* ... */ }
+// `timeline:current_user_id` follows `user:user_42`:
+timelineFeed?.follow(toTarget: FeedId(feedSlug: "user", userId: "user_42")) { result in /* ... */ }
 
 // Follow feed without copying the activities:
-timelineFeed1.follow(toTarget: FeedId(feedSlug: "user", userId: "user_42"), activityCopyLimit: 0) { result in /* ... */ }
+timelineFeed?.follow(toTarget: FeedId(feedSlug: "user", userId: "user_42"), activityCopyLimit: 0) { result in /* ... */ }
 ```
 
 ### Unfollowing Feeds
 ```swift
 // Stop following feed user_42 - purging history:
-timelineFeed1.unfollow(fromTarget: FeedId(feedSlug: "user", userId: "user_42")) { result in /* ... */ }
+timelineFeed?.unfollow(fromTarget: FeedId(feedSlug: "user", userId: "user_42")) { result in /* ... */ }
 
 // Stop following feed user_42 but keep history of activities:
-timelineFeed1.unfollow(fromTarget: FeedId(feedSlug: "user", userId: "user_42"), keepHistory: true) { result in /* ... */ }
+timelineFeed?.unfollow(fromTarget: FeedId(feedSlug: "user", userId: "user_42"), keepHistory: true) { result in /* ... */ }
 ```
 
 ### Reading Feed Followers
 ```swift
-// List followers
-user1.followers(offset: 10, limit: 10) { result in /* ... */ }
+// The current user feed.
+let userFeed = Client.shared.flatFeed(feedSlug: "user")
+
+// List followers.
+userFeed?.followers(offset: 10, limit: 10) { result in /* ... */ }
 ```
 
 ### Reading Followed Feeds
 ```swift
-// Retrieve last 10 feeds followed by user_feed_1
-user1.following(limit: 10) { result in /* ... */ }
+// Retrieve last 10 feeds followed by the current user.
+user?.following(limit: 10) { result in /* ... */ }
 
-// Retrieve 10 feeds followed by user_feed_1 starting from the 11th
-user1.following(offset: 10, limit: 10) { result in /* ... */ }
+// Retrieve 10 feeds followed by the current user starting from the 11th.
+user?.following(offset: 10, limit: 10) { result in /* ... */ }
 
-// Check if user1 follows specific feeds
-user1.following(filter: [FeedId(feedSlug: "user", userId: "42"),
+// Check if the current user follows specific feeds.
+user?.following(filter: [FeedId(feedSlug: "user", userId: "42"),
                          FeedId(feedSlug: "user", userId: "43")], limit: 2) { result in /* ... */ }
 ```
