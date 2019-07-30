@@ -8,7 +8,8 @@ Client.shared.createCurrentUser() { _ in
 }
 
 // Create a user feed.
-let userFeed = Client.shared.flatFeed(feedSlug: "user")
+// ⚠️ Make sure your feeds are instance variables to wait for the result.
+userFeed = Client.shared.flatFeed(feedSlug: "user")
 
 // Create an Activity. You can make own Activity class or struct with custom properties.
 let activity = Activity(actor: User.current!, verb: "add", object: "picture:10", foreignId: "picture:10")
@@ -19,7 +20,7 @@ userFeed?.add(activity) { result in
 }
 
 // Create a following relationship between "timeline" feed and "user" feed:
-let timelineFeed = Client.shared.flatFeed(feedSlug: "timeline")
+timelineFeed = Client.shared.flatFeed(feedSlug: "timeline")
 
 timelineFeed?.follow(toTarget: userFeed!.feedId, activityCopyLimit: 1) { result in
     print(result)
