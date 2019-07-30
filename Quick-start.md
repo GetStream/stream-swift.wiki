@@ -8,7 +8,7 @@ Client.shared.createCurrentUser() { _ in
 }
 
 // Create a user feed.
-// ⚠️ Make sure your feeds are instance variables to wait for the result.
+// ⚠️ Make sure your feeds are instance variables to wait for the result: `var userFeed: FlatFeed?`
 userFeed = Client.shared.flatFeed(feedSlug: "user")
 
 // Create an Activity. You can make own Activity class or struct with custom properties.
