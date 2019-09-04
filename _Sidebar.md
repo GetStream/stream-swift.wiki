@@ -1,5 +1,7 @@
 [**Home**](https://github.com/GetStream/stream-swift/wiki)
 
+[**API Docs**](https://getstream.github.io/stream-swift/)
+
 [**Quick start**](https://github.com/GetStream/stream-swift/wiki/Quick-start)
 
 [**Setup Client**](https://github.com/GetStream/stream-swift/wiki/Setup-Client)
