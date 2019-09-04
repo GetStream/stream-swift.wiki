@@ -12,7 +12,7 @@
 - [Reactions](https://github.com/GetStream/stream-swift/wiki/Reactions)
 - [Collections](https://github.com/GetStream/stream-swift/wiki/Collections)
 - [Enrichment](https://github.com/GetStream/stream-swift/wiki/Enrichment)
-- [Feed Groups](https://github.com/GetStream/stream-swift/wiki/Feed-Groups)
+- [Notification Feeds](https://github.com/GetStream/stream-swift/wiki/Notification-Feeds)
 - [Ranking](https://github.com/GetStream/stream-swift/wiki/Ranking)
 - [Concepts](https://github.com/GetStream/stream-swift/wiki/Concepts)
 - [Realtime updates](https://github.com/GetStream/stream-swift/wiki/Realtime-updates)
