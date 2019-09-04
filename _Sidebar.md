@@ -1,3 +1,5 @@
+[**Home**](https://github.com/GetStream/stream-swift/wiki)
+
 [**Quick start**](https://github.com/GetStream/stream-swift/wiki/Quick-start)
 
 [**Setup Client**](https://github.com/GetStream/stream-swift/wiki/Setup-Client)
@@ -14,7 +16,7 @@
 
 [**Enrichment**](https://github.com/GetStream/stream-swift/wiki/Enrichment)
 
-[Feed Groups](https://github.com/GetStream/stream-swift/wiki/Feed-Groups)
+[Notification Feeds](https://github.com/GetStream/stream-swift/wiki/Notification-Feeds)
 
 [Ranking](https://github.com/GetStream/stream-swift/wiki/Ranking)
 
