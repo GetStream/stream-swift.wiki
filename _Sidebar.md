@@ -14,7 +14,7 @@
 
 [**Enrichment**](https://github.com/GetStream/stream-swift/wiki/Enrichment)
 
-[**Feed Groups**](https://github.com/GetStream/stream-swift/wiki/Feed-Groups)
+[Feed Groups](https://github.com/GetStream/stream-swift/wiki/Feed-Groups)
 
 [Ranking](https://github.com/GetStream/stream-swift/wiki/Ranking)
 
