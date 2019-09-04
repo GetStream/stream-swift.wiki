@@ -1,4 +1,3 @@
-### Notification Feeds
 ```swift
 // Mark all activities in the feed as seen:
 notificationFeed.get(markOption: .seenAll) { result in /* ... */ }
