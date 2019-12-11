@@ -1,26 +1,28 @@
+Setup the default Stream user with a token.
 ```swift
-let user = User(id: "john-doe")
-
-Client.shared.create(user: user) { result in
-    if let createdUser = try? result.get() {
-        client.currentUser = createdUser
+Client.shared.setupUser(token: token) { result in
+    if let currentUser = try? result.get() {
+       // Load you feeds.
+    } else if let error = result.error {
+        print("Authorization error:", error)
+    }
+    // or
+    if GetStream.User.current != nil {
     }
 }
 ```
 
-A common case to get and create the current user with `userId` from `Token`:
+If you want to use own custom Stream User:
 ```swift
-Client.shared.getCurrentUser { result in
-    if let error = result.error {
-        // Dispatch the error.
-    } else {
-        // Client.shared.currentUser was updated and not `nil` now.
-        // Continue with other requests.
+let user = CustomUser(id: "john-doe", name: "John Doe")
+
+Client.shared.setupUser(user, token: token) { result in
+    if let currentUser = try? result.get() {
+        // Load you feeds.
+    } else if let error = result.error {
+        print("Authorization error:", error)
     }
 }
-
-// With custom `User` type:
-Client.shared.getCurrentUser(typeOf: User.self) { result in /* ... */ }
 ```
 
 ### Adding users
@@ -51,7 +53,7 @@ client.update(user: User(id: "john-doe")) { result in /* ... */ }
 You can add custom properties to the `User` with own custom class:
 
 ```swift
-final class User: GetStream.User {
+final class CustomUser: GetStream.User {
     private enum CodingKeys: String, CodingKey {
         case name
     }
@@ -79,17 +81,22 @@ final class User: GetStream.User {
 }
 ```
 
-Here is an example how to use a custom User type:
+Here is an example how to get a custom User:
 ```swift
-let user = User(id: "alice123", name: "Alice")
-client.create(user: user) { result in
-    // Update the current user in the client.
-    Client.shared.currentUser = try? result.get()
+let user = CustomUser(id: "alice123", name: "Alice")
+
+Client.shared.create(user: user) { result in
+    if let error = result.error {
+        print("User creating error:", error)
+        return
+    }
     
-    // Let's try retrieve details of the created user and use custom properties.
-    client.get(typeOf: User.self, userId: "alice123") { result in
-        let user = try? result.get() // here the user is a custom User type.
-        print(user?.name) // it will print "Alice".
+    // Let's try retrieve details of the created user.
+    Client.shared.get(typeOf: CustomUser.self, userId: "alice123") { result in
+        // here the user is a CustomUser type.
+        if let customUser = try? result.get() {
+            print(customUser.name) // it will print "Alice".
+        }
     }
 }
 ```
