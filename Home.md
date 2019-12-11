@@ -1,4 +1,4 @@
-# Stream Swift
+# Stream Swift v.2.2.0
 
 ### [API Reference](https://getstream.github.io/stream-swift/)
 
