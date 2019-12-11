@@ -129,7 +129,7 @@ Client.shared.updateActivity(typeOf: ProductActivity.self,
 
 ### Uniqueness & Foreign ID
 ```swift
-let firstActivity = Activity(actor: Client.shared.currentUser!, verb: "add", object: "1", foreignId: "activity_1", time: Date())
+let firstActivity = Activity(actor: User.current!, verb: "add", object: "1", foreignId: "activity_1", time: Date())
 
 // Add activity to activity feed:
 var firstActivityId: String?
@@ -138,7 +138,7 @@ userFeed?.add(firstActivity) { result in
     firstActivityId = addedActivity.id 
 }
 
-let secondActivity = Activity(actor: Client.shared.currentUser!, verb: "add", object: "1", foreignId: "activity_2", time: Date())
+let secondActivity = Activity(actor: User.current!, verb: "add", object: "1", foreignId: "activity_2", time: Date())
 
 var secondActivityId: String?
 userFeed?.add(secondActivity) { result in
