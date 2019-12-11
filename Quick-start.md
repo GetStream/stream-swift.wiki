@@ -1,9 +1,9 @@
 ```swift
-// Setup a shared Stream client.
-Client.config = .init(apiKey: "<#ApiKey#>", appId: "<#AppId#>", token: "<#Token#>")
+// Setup a shared Stream Client.
+Client.config = .init(apiKey: "<#ApiKey#>", appId: "<#AppId#>")
 
-// Setup a Stream current user with the userId from the Token.
-Client.shared.createCurrentUser() { _ in 
+// Setup a Stream user, when your user was logged in.
+Client.shared.setupUser(token: token) { _ in 
     // Do all your requests from here. Reload feeds and etc.
 }
 
