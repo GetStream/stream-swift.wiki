@@ -31,12 +31,12 @@ userFeed?.followers(offset: 10, limit: 10) { result in /* ... */ }
 ### Reading Followed Feeds
 ```swift
 // Retrieve last 10 feeds followed by the current user.
-user?.following(limit: 10) { result in /* ... */ }
+userFeed?.following(limit: 10) { result in /* ... */ }
 
 // Retrieve 10 feeds followed by the current user starting from the 11th.
-user?.following(offset: 10, limit: 10) { result in /* ... */ }
+userFeed?.following(offset: 10, limit: 10) { result in /* ... */ }
 
 // Check if the current user follows specific feeds.
-user?.following(filter: [FeedId(feedSlug: "user", userId: "42"),
+userFeed?.following(filter: [FeedId(feedSlug: "user", userId: "42"),
                          FeedId(feedSlug: "user", userId: "43")], limit: 2) { result in /* ... */ }
 ```
